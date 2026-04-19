@@ -1,16 +1,14 @@
-// app/components/AddToCartButton.tsx
-'use client'; // This tells Next.js this component runs in the browser
+'use client'; 
 
 import { Product } from "../../types";
 
 export default function AddToCartButton({ product }: { product: Product }) {
-  // We use the same hardcoded user ID that our React MFE is listening for
   const TEST_USER_ID = "user-123";
 
   const handleAddToCart = async () => {
     try {
-      // We POST to your Node.js Cart Service on Port 5004
-      const response = await fetch(`http://localhost:5004/api/cart/${TEST_USER_ID}/items`, {
+      // ✅ NEW CLOUD URL: Posting to your Render Node.js API
+      const response = await fetch(`https://node-cart-service.onrender.com/api/cart/${TEST_USER_ID}/items`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -24,7 +22,6 @@ export default function AddToCartButton({ product }: { product: Product }) {
       });
 
       if (response.ok) {
-        // A simple alert so we know it worked!
         alert(`✅ ${product.name} added to cart!`);
       } else {
         alert('❌ Failed to add item to cart.');
